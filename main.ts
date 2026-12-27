@@ -1,3 +1,7 @@
+// Balanced brackets checker: one true/false verdict per LF-separated line.
+// Only ()[]{} count; every other byte is ignored. A stack of openers enforces
+// proper nesting, so crossing kinds like ([)] are unbalanced. Byte scanning
+// keeps Unicode, BOM and control characters from affecting the verdict.
 const fs = require("fs");
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
